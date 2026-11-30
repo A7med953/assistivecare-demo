@@ -50,7 +50,7 @@ function sendChat(q) {
   $("#q").value = ""; chatScroll();
   setTimeout(() => { const a = botReply(q); hist.push({ me: false, t: a }); store("chat", hist); $("#typing")?.remove(); c.insertAdjacentHTML("beforeend", `<div class="msg bot">${esc(a)}</div>`); chatScroll(); }, 700);
 }
-function clearChat() { store("chat", null); try { localStorage.removeItem("ac_chat"); } catch (e) { } render(); }
+function clearChat() { store("chat", null); try { localStorage.removeItem("ac_" + (typeof _store === "function" ? "drchat" : "chat")); } catch (e) { } render(); }
 
 // ===== صفحة المكتبة =====
 let libCat = "الكل", libQ = "";
